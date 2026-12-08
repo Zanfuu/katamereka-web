@@ -57,6 +57,7 @@ export interface MyBusinessItem {
   province?: string
   postalCode?: string
   postal_code?: string
+  google_maps_url?: string | null
   rating?: number
   averageRating?: number
   reviewCount?: number
@@ -134,6 +135,7 @@ export interface UpdateBusinessProfilePayload {
   city?: string
   province?: string
   postal_code?: string
+  google_maps_url?: string
   category?: string
   categories?: string[]
   photos?: string[]

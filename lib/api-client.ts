@@ -210,6 +210,7 @@ export interface ApiBusinessDetail {
   postalCode?: string;
   latitude?: number;
   longitude?: number;
+  google_maps_url?: string | null;
   phone?: string | null;
   email?: string | null;
   website?: string | null;

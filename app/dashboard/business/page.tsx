@@ -1138,6 +1138,7 @@ function LokasiTab({ business }: { business: Business }) {
     city: business.city || "",
     province: business.province || "Indonesia",
     postalCode: business.postalCode || "",
+    googleMapsUrl: business.googleMapsUrl || "",
     latitude: business.latitude ? String(business.latitude) : "-6.2088",
     longitude: business.longitude ? String(business.longitude) : "106.8456",
   })
@@ -1148,6 +1149,7 @@ function LokasiTab({ business }: { business: Business }) {
       city: business.city || "",
       province: business.province || "Indonesia",
       postalCode: business.postalCode || "",
+      googleMapsUrl: business.googleMapsUrl || "",
       latitude: business.latitude ? String(business.latitude) : "-6.2088",
       longitude: business.longitude ? String(business.longitude) : "106.8456",
     })
@@ -1164,6 +1166,8 @@ function LokasiTab({ business }: { business: Business }) {
         city: form.city.trim(),
         province: form.province.trim(),
         postal_code: form.postalCode.trim() || undefined,
+        // String kosong = hapus link (backend mengubahnya jadi null).
+        google_maps_url: form.googleMapsUrl.trim(),
       })
       if (res.success) {
         toast.success(res.message || "Data lokasi berhasil diperbarui.")
@@ -1229,6 +1233,24 @@ function LokasiTab({ business }: { business: Business }) {
                   />
                 </Field>
               </div>
+
+              <Field>
+                <FieldLabel htmlFor="loc-maps-url">Link Google Maps</FieldLabel>
+                <Input
+                  id="loc-maps-url"
+                  type="url"
+                  inputMode="url"
+                  maxLength={500}
+                  value={form.googleMapsUrl}
+                  onChange={(e) => setForm({ ...form, googleMapsUrl: e.target.value })}
+                  placeholder="https://maps.app.goo.gl/..."
+                />
+                <p className="text-[11px] text-slate-500 leading-relaxed">
+                  Buka lokasi bisnis di Google Maps, tekan Bagikan, lalu tempel link-nya di sini.
+                  Link ini dipakai untuk tombol &quot;Buka lokasi di Google Maps&quot; di halaman publik.
+                  Kosongkan untuk menghapus.
+                </p>
+              </Field>
             </FieldGroup>
 
             <div className="pt-2 flex justify-end">

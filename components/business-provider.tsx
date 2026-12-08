@@ -60,6 +60,7 @@ function mapMyBusinessToDomain(item: MyBusinessItem): Business {
     city: item.city || "",
     province: item.province || "",
     postalCode: item.postalCode || item.postal_code || undefined,
+    googleMapsUrl: item.google_maps_url || undefined,
     about: item.description || "",
     ownerId: item.id,
     ownerName: item.name,

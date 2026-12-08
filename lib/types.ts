@@ -63,6 +63,7 @@ export interface Business {
   city: string
   province: string
   postalCode?: string
+  googleMapsUrl?: string
   socialLinks?: { platform: string; url: string }[]
   socialMedia?: Record<string, string>
   operatingHours?: { day: string; hours: string }[]

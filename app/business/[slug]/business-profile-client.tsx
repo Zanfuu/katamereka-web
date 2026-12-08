@@ -718,6 +718,18 @@ export default function BusinessProfilePage({
 
   const displayLocation = locationStr !== "-" ? locationStr : addressStr;
 
+  // Link Maps: pakai link yang diinput owner (google_maps_url) kalau ada; kalau
+  // tidak, fallback ke pencarian Google Maps berdasar nama + alamat.
+  const ownerMapsUrl = (() => {
+    const raw = apiDetail?.google_maps_url ?? (apiDetail as any)?.googleMapsUrl;
+    return typeof raw === "string" && raw.startsWith("https://") ? raw : null;
+  })();
+  const buildMapsHref = (fallbackAddress: string) =>
+    ownerMapsUrl ??
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      `${apiDetail?.name ? `${apiDetail.name}, ` : ""}${fullAddress !== "-" ? fullAddress : fallbackAddress}`
+    )}`;
+
   // Logo & cover: prefer camelCase (real API) > snake_case (legacy)
   const rawLogo = apiDetail?.logoUrl ?? apiDetail?.logo_url ?? null;
   const rawCover = apiDetail?.coverUrl ?? apiDetail?.cover_url ?? null;
@@ -937,9 +949,7 @@ export default function BusinessProfilePage({
                   />
                   {fullAddress !== "-" || locationStr !== "-" ? (
                     <a
-                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                        `${apiDetail?.name ? `${apiDetail.name}, ` : ""}${fullAddress !== "-" ? fullAddress : locationStr}`
-                      )}`}
+                      href={buildMapsHref(locationStr)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="truncate max-w-sm sm:max-w-md md:max-w-lg font-medium text-slate-600 hover:text-[#008767] hover:underline cursor-pointer"
@@ -1366,9 +1376,7 @@ export default function BusinessProfilePage({
                         <p className="font-bold text-slate-900">Alamat Lengkap:</p>
                         {addressStr !== "-" ? (
                           <a
-                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                              `${apiDetail?.name ? `${apiDetail.name}, ` : ""}${fullAddress !== "-" ? fullAddress : addressStr}`
-                            )}`}
+                            href={buildMapsHref(addressStr)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-slate-600 hover:text-[#008767] hover:underline mt-0.5 inline-block cursor-pointer"
@@ -1510,9 +1518,7 @@ export default function BusinessProfilePage({
                   />
                   {fullAddress !== "-" || locationStr !== "-" ? (
                     <a
-                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                        `${apiDetail?.name ? `${apiDetail.name}, ` : ""}${fullAddress !== "-" ? fullAddress : locationStr}`
-                      )}`}
+                      href={buildMapsHref(locationStr)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="leading-snug font-medium text-slate-800 hover:text-[#008767] hover:underline cursor-pointer"
